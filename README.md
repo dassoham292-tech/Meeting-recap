@@ -16,7 +16,7 @@ Record shared browser tab or screen audio, get a clear summary with verified fin
 
 ![Meeting Recap saved history](<Screenshot%202026-12-06%20213110.png>)
 
-### Meeting summary
+### Video link summary
 
 ![Meeting Recap summary and key points](<Screenshot%202026-12-06%20214554.png>)
 
