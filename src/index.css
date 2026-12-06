@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --pointer-x: 24%;
+  --pointer-y: 18%;
+}
+
+html,
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #080b10;
+  color: #f1f5f9;
+  min-height: 100%;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slow, soft pointer-following dark gradient backdrop */
+.liquid-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: #080b10;
+  background-image:
+    radial-gradient(
+      680px circle at var(--pointer-x) var(--pointer-y),
+      rgba(20, 184, 166, 0.14),
+      transparent 65%
+    ),
+    radial-gradient(
+      820px circle at 82% 78%,
+      rgba(56, 189, 248, 0.08),
+      transparent 68%
+    ),
+    linear-gradient(180deg, #090d14 0%, #070a0f 100%);
+  transition: background-position 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-backdrop {
+    background-image:
+      radial-gradient(
+        680px circle at 24% 18%,
+        rgba(20, 184, 166, 0.12),
+        transparent 65%
+      ),
+      radial-gradient(
+        820px circle at 82% 78%,
+        rgba(56, 189, 248, 0.07),
+        transparent 68%
+      ),
+      linear-gradient(180deg, #090d14 0%, #070a0f 100%);
+    transition: none;
+  }
+}
+
+/* Liquid glass panel surface with high-contrast text legibility (>= 4.5:1) */
+.glass-panel {
+  background: rgba(15, 21, 30, 0.78);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-subtle {
+  background: rgba(20, 28, 40, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-input {
+  background: rgba(9, 13, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(45, 212, 191, 0.65);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+}

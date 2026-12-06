@@ -1,11 +1,40 @@
-<div align="center">
+# Meeting Recap
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Record shared browser tab or screen audio, get a clear summary with verified final decisions, or summarise public videos from a link. Each user has a private account and sees only their own recordings and results.
 
-  <h1>Built with AI Studio</h2>
+## Local setup
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Install **Node.js 22+** and **ffmpeg** (used for splitting long recordings and probing duration).
+2. Optional for non-YouTube video links: install **yt-dlp** so audio can be downloaded when captions are unavailable.
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+4. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+5. To test the entire flow immediately without external API keys, set `MOCK_MODE=true` in `.env`.
+6. For real transcription and summaries, fill in `TRANSCRIPTION_API_KEY` (AssemblyAI) and `GEMINI_API_KEY` (Gemini) in `.env`.
+7. Database:
+   - **Quick local start**: leave `DATABASE_URL` empty to use the built-in local SQLite file (`./data/meeting_recap.db`).
+   - **Neon / PostgreSQL**: paste your pooled PostgreSQL connection string (with `?sslmode=require`) into `DATABASE_URL`. Tables in `migrations/001_init.sql` are applied automatically on startup, or you can run `psql "$DATABASE_URL" -f migrations/001_init.sql`.
+8. Start the app:
+   ```bash
+   npm run dev
+   ```
+9. Open `http://localhost:3000`, create an account, and start recording or summarising links.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Resetting a user password
 
-</div>
+There is no email password reset yet. To set a new password for an existing account from the terminal:
+
+```bash
+npm run manage -- set-password user@example.com
+```
+
+## Running the test suite
+
+```bash
+npm test
+```

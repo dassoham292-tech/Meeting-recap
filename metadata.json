@@ -1,0 +1,6 @@
+{
+  "name": "Meeting Recap",
+  "description": "Record shared screen or tab audio, summarise meetings with verified decisions, and summarise videos from links.",
+  "requestFramePermissions": ["microphone", "display-capture"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
