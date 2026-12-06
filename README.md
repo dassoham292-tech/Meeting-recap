@@ -1,6 +1,24 @@
 # Meeting Recap
 
-Record shared browser tab or screen audio, get a clear summary with verified final decisions, or summarise public videos from a link. Each user has a private account and sees only their own recordings and results.
+Record shared browser tab or screen audio, get a clear summary with verified final decisions, or summarise public videos from a link. Each user has a private account and sees only their own recordings and summaries.
+
+## Screenshots
+
+### Sign in
+
+![Meeting Recap sign-in page](<Screenshot%202026-12-06%20213027.png>)
+
+### Record a meeting
+
+![Meeting Recap recording interface](<Screenshot%202026-12-06%20213051.png>)
+
+### Saved history
+
+![Meeting Recap saved history](<Screenshot%202026-12-06%20213110.png>)
+
+### Meeting summary
+
+![Meeting Recap summary and key points](<Screenshot%202026-12-06%20214554.png>)
 
 ## Local setup
 
@@ -18,7 +36,7 @@ Record shared browser tab or screen audio, get a clear summary with verified fin
 6. For real transcription and summaries, fill in `TRANSCRIPTION_API_KEY` (AssemblyAI) and `GEMINI_API_KEY` (Gemini) in `.env`.
 7. Database:
    - **Quick local start**: leave `DATABASE_URL` empty to use the built-in local SQLite file (`./data/meeting_recap.db`).
-   - **Neon / PostgreSQL**: paste your pooled PostgreSQL connection string (with `?sslmode=require`) into `DATABASE_URL`. Tables in `migrations/001_init.sql` are applied automatically on startup, or you can run `psql "$DATABASE_URL" -f migrations/001_init.sql`.
+   - **Neon / PostgreSQL**: paste your pooled PostgreSQL connection string (with `?sslmode=require`) into `DATABASE_URL`. Tables in `migrations/001_init.sql` are applied automatically on startup, and any later migration SQL files will be applied in filename order.
 8. Start the app:
    ```bash
    npm run dev
