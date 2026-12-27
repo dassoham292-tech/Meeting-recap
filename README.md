@@ -199,3 +199,10 @@ Meeting-recap/
 ├── server.ts         # Entry point
 └── package.json
 ```
+## License
+
+Released under the [MIT License](LICENSE).
+
+---
+
+<p align="center">Developed by <a href="https://github.com/dassoham292-tech">Soham Das</a></p>
